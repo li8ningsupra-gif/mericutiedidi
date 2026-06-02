@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pink Stall Counter</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#ffd6e7,#fff0f6);
+padding:15px;
+margin:0;
+}
+
+h1{
+text-align:center;
+color:#ff4f87;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:20px;
+margin-bottom:15px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.item{
+margin-bottom:20px;
+}
+
+.item h3{
+margin-bottom:10px;
+color:#444;
+}
+
+button{
+border:none;
+padding:12px;
+border-radius:12px;
+font-size:16px;
+margin:4px;
+cursor:pointer;
+}
+
+.normal{
+background:#ffb6c1;
+}
+
+.icecream{
+background:#ff87ab;
+color:white;
+}
+
+.control{
+width:100%;
+margin-top:10px;
+font-weight:bold;
+}
+
+.undo{
+background:#ffd166;
+}
+
+.reset{
+background:#ef476f;
+color:white;
+}
+
+.total{
+font-size:24px;
+font-weight:bold;
+text-align:center;
+color:#ff006e;
+}
+
+.orders{
+font-size:18px;
+text-align:center;
+margin-top:10px;
+color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 Exhibition Counter 💖</h1>
+
+<div class="card">
+
+<div class="item">
+<h3>Mango Shake (<span id="mango">0</span>)</h3>
+<button class="normal" onclick="addOrder('Mango Shake',100,'mango')">+ ₹100</button>
+<button class="icecream" onclick="addOrder('Mango Shake + Ice Cream',120,'mango')">+ ₹120 🍦</button>
+</div>
+
+<div class="item">
+<h3>Oreo Shake (<span id="oreo">0</span>)</h3>
+<button class="normal" onclick="addOrder('Oreo Shake',100,'oreo')">+ ₹100</button>
+<button class="icecream" onclick="addOrder('Oreo Shake + Ice Cream',120,'oreo')">+ ₹120 🍦</button>
+</div>
+
+<div class="item">
+<h3>KitKat Shake (<span id="kitkat">0</span>)</h3>
+<button class="normal" onclick="addOrder('KitKat Shake',100,'kitkat')">+ ₹100</button>
+<button class="icecream" onclick="addOrder('KitKat Shake + Ice Cream',120,'kitkat')">+ ₹120 🍦</button>
+</div>
+
+<div class="item">
+<h3>Chocolate Shake (<span id="chocolate">0</span>)</h3>
+<button class="normal" onclick="addOrder('Chocolate Shake',100,'chocolate')">+ ₹100</button>
+<button class="icecream" onclick="addOrder('Chocolate Shake + Ice Cream',120,'chocolate')">+ ₹120 🍦</button>
+</div>
+
+<div class="item">
+<h3>Mini Shake (<span id="mini">0</span>)</h3>
+<button class="normal" onclick="addOrder('Mini Shake',100,'mini')">+ ₹100</button>
+<button class="icecream" onclick="addOrder('Mini Shake + Ice Cream',120,'mini')">+ ₹120 🍦</button>
+</div>
+
+<div class="item">
+<h3>Aam Panna (<span id="aam">0</span>)</h3>
+<button class="normal" onclick="addOrder('Aam Panna',20,'aam')">+ ₹20</button>
+</div>
+
+<div class="total">
+₹ <span id="revenue">0</span>
+</div>
+
+<div class="orders">
+Orders Done: <span id="orders">0</span>
+</div>
+
+<button class="undo control" onclick="undoOrder()">↩ Undo Last Order</button>
+<button class="reset control" onclick="resetAll()">🔄 Reset Everything</button>
+
+</div>
+
+<script>
+
+let revenue = 0;
+let totalOrders = 0;
+
+let history = [];
+
+function addOrder(name,price,id){
+
+revenue += price;
+totalOrders++;
+
+document.getElementById("revenue").innerText = revenue;
+document.getElementById("orders").innerText = totalOrders;
+
+let count = document.getElementById(id);
+count.innerText = Number(count.innerText)+1;
+
+history.push({
+price:price,
+id:id
+});
+}
+
+function undoOrder(){
+
+if(history.length===0) return;
+
+let last = history.pop();
+
+revenue -= last.price;
+totalOrders--;
+
+document.getElementById("revenue").innerText = revenue;
+document.getElementById("orders").innerText = totalOrders;
+
+let count = document.getElementById(last.id);
+count.innerText = Number(count.innerText)-1;
+}
+
+function resetAll(){
+
+if(!confirm("Reset all orders?")) return;
+
+revenue = 0;
+totalOrders = 0;
+history = [];
+
+document.getElementById("revenue").innerText = 0;
+document.getElementById("orders").innerText = 0;
+
+let ids = ["mango","oreo","kitkat","chocolate","mini","aam"];
+
+ids.forEach(id=>{
+document.getElementById(id).innerText = 0;
+});
+}
+</script>
+
+</body>
+</html>
