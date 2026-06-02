@@ -1,200 +1,317 @@
 <!DOCTYPE html>
-<html>
+
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pink Stall Counter</title>
+<title>💖 Pink Stall Order Tracker 💖</title>
 
 <style>
-body{
-font-family:Arial,sans-serif;
-background:linear-gradient(135deg,#ffd6e7,#fff0f6);
-padding:15px;
+*{
 margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffd6e7,#fff0f8,#ffe4ef);
+padding:15px;
 }
 
 h1{
 text-align:center;
-color:#ff4f87;
+color:#ff4d8d;
+margin-bottom:15px;
 }
 
 .card{
 background:white;
+border-radius:25px;
 padding:15px;
-border-radius:20px;
 margin-bottom:15px;
-box-shadow:0 4px 12px rgba(0,0,0,0.1);
+box-shadow:0 8px 25px rgba(255,105,180,0.15);
 }
 
 .item{
-margin-bottom:20px;
+margin-bottom:15px;
 }
 
 .item h3{
-margin-bottom:10px;
-color:#444;
+margin-bottom:8px;
+color:#555;
 }
 
-button{
+.btn{
 border:none;
-padding:12px;
-border-radius:12px;
-font-size:16px;
+padding:12px 16px;
+border-radius:15px;
 margin:4px;
+font-size:15px;
 cursor:pointer;
 }
 
 .normal{
-background:#ffb6c1;
+background:#ffc2d6;
 }
 
-.icecream{
-background:#ff87ab;
+.ice{
+background:#ff7eb3;
 color:white;
 }
 
-.control{
+.aam{
+background:#ffd166;
+}
+
+.big{
 width:100%;
 margin-top:10px;
 font-weight:bold;
 }
 
 .undo{
-background:#ffd166;
+background:#ffe08a;
 }
 
 .reset{
-background:#ef476f;
+background:#ff5d8f;
 color:white;
 }
 
-.total{
-font-size:24px;
+.export{
+width:100%;
+padding:16px;
+border:none;
+border-radius:20px;
+font-size:18px;
 font-weight:bold;
-text-align:center;
-color:#ff006e;
+cursor:pointer;
+background:linear-gradient(135deg,#ff85b3,#ff4d8d);
+color:white;
+box-shadow:0 6px 20px rgba(255,77,141,0.35);
+transition:0.2s;
 }
 
-.orders{
-font-size:18px;
+.export:active{
+transform:scale(0.97);
+}
+
+.stats{
 text-align:center;
-margin-top:10px;
-color:#555;
+font-size:22px;
+font-weight:bold;
+color:#ff4d8d;
+margin:10px 0;
+}
+
+.log{
+max-height:250px;
+overflow-y:auto;
+background:#fff8fb;
+padding:10px;
+border-radius:15px;
+}
+
+.log-item{
+padding:8px;
+margin-bottom:5px;
+background:white;
+border-radius:10px;
+font-size:14px;
 }
 </style>
+
 </head>
 
 <body>
 
-<h1>💖 Exhibition Counter 💖</h1>
+<h1>💖 Exhibition Tracker 💖</h1>
 
 <div class="card">
 
 <div class="item">
 <h3>Mango Shake (<span id="mango">0</span>)</h3>
-<button class="normal" onclick="addOrder('Mango Shake',100,'mango')">+ ₹100</button>
-<button class="icecream" onclick="addOrder('Mango Shake + Ice Cream',120,'mango')">+ ₹120 🍦</button>
+<button class="btn normal" onclick="addOrder('Mango Shake',100,'mango')">₹100</button>
+<button class="btn ice" onclick="addOrder('Mango Shake + Ice Cream',120,'mango')">₹120 🍦</button>
 </div>
 
 <div class="item">
 <h3>Oreo Shake (<span id="oreo">0</span>)</h3>
-<button class="normal" onclick="addOrder('Oreo Shake',100,'oreo')">+ ₹100</button>
-<button class="icecream" onclick="addOrder('Oreo Shake + Ice Cream',120,'oreo')">+ ₹120 🍦</button>
+<button class="btn normal" onclick="addOrder('Oreo Shake',100,'oreo')">₹100</button>
+<button class="btn ice" onclick="addOrder('Oreo Shake + Ice Cream',120,'oreo')">₹120 🍦</button>
 </div>
 
 <div class="item">
 <h3>KitKat Shake (<span id="kitkat">0</span>)</h3>
-<button class="normal" onclick="addOrder('KitKat Shake',100,'kitkat')">+ ₹100</button>
-<button class="icecream" onclick="addOrder('KitKat Shake + Ice Cream',120,'kitkat')">+ ₹120 🍦</button>
+<button class="btn normal" onclick="addOrder('KitKat Shake',100,'kitkat')">₹100</button>
+<button class="btn ice" onclick="addOrder('KitKat Shake + Ice Cream',120,'kitkat')">₹120 🍦</button>
 </div>
 
 <div class="item">
 <h3>Chocolate Shake (<span id="chocolate">0</span>)</h3>
-<button class="normal" onclick="addOrder('Chocolate Shake',100,'chocolate')">+ ₹100</button>
-<button class="icecream" onclick="addOrder('Chocolate Shake + Ice Cream',120,'chocolate')">+ ₹120 🍦</button>
+<button class="btn normal" onclick="addOrder('Chocolate Shake',100,'chocolate')">₹100</button>
+<button class="btn ice" onclick="addOrder('Chocolate Shake + Ice Cream',120,'chocolate')">₹120 🍦</button>
 </div>
 
 <div class="item">
 <h3>Mini Shake (<span id="mini">0</span>)</h3>
-<button class="normal" onclick="addOrder('Mini Shake',100,'mini')">+ ₹100</button>
-<button class="icecream" onclick="addOrder('Mini Shake + Ice Cream',120,'mini')">+ ₹120 🍦</button>
+<button class="btn normal" onclick="addOrder('Mini Shake',100,'mini')">₹100</button>
+<button class="btn ice" onclick="addOrder('Mini Shake + Ice Cream',120,'mini')">₹120 🍦</button>
 </div>
 
 <div class="item">
 <h3>Aam Panna (<span id="aam">0</span>)</h3>
-<button class="normal" onclick="addOrder('Aam Panna',20,'aam')">+ ₹20</button>
+<button class="btn aam" onclick="addOrder('Aam Panna',20,'aam')">₹20 🥭</button>
 </div>
 
-<div class="total">
-₹ <span id="revenue">0</span>
+<div class="stats">
+₹ <span id="revenue">0</span><br>
+Orders: <span id="orders">0</span>
 </div>
 
-<div class="orders">
-Orders Done: <span id="orders">0</span>
+<button class="btn undo big" onclick="undoOrder()">↩ Undo Last Order</button> <button class="btn reset big" onclick="resetAll()">🗑 Reset Everything</button>
+
 </div>
 
-<button class="undo control" onclick="undoOrder()">↩ Undo Last Order</button>
-<button class="reset control" onclick="resetAll()">🔄 Reset Everything</button>
+<button class="export" onclick="exportCSV()">
+✨💖 Download Cute Sales Report 💖✨
+</button>
 
+<br><br>
+
+<div class="card">
+<h2 style="color:#ff4d8d;margin-bottom:10px;">🧾 Order History</h2>
+<div class="log" id="history"></div>
 </div>
 
 <script>
 
-let revenue = 0;
-let totalOrders = 0;
+let revenue = Number(localStorage.getItem("revenue")) || 0;
+let totalOrders = Number(localStorage.getItem("totalOrders")) || 0;
 
-let history = [];
+let counters = JSON.parse(localStorage.getItem("counters")) || {
+mango:0,
+oreo:0,
+kitkat:0,
+chocolate:0,
+mini:0,
+aam:0
+};
 
-function addOrder(name,price,id){
+let orders = JSON.parse(localStorage.getItem("ordersList")) || [];
 
-revenue += price;
-totalOrders++;
+function save(){
+localStorage.setItem("revenue",revenue);
+localStorage.setItem("totalOrders",totalOrders);
+localStorage.setItem("counters",JSON.stringify(counters));
+localStorage.setItem("ordersList",JSON.stringify(orders));
+}
 
-document.getElementById("revenue").innerText = revenue;
-document.getElementById("orders").innerText = totalOrders;
+function updateUI(){
 
-let count = document.getElementById(id);
-count.innerText = Number(count.innerText)+1;
+document.getElementById("revenue").innerText=revenue;
+document.getElementById("orders").innerText=totalOrders;
 
-history.push({
-price:price,
-id:id
+for(let key in counters){
+document.getElementById(key).innerText=counters[key];
+}
+
+let historyHTML="";
+
+orders.slice().reverse().forEach(order=>{
+historyHTML+=`
+<div class="log-item">
+${order.time}<br>
+${order.item} — ₹${order.price}
+</div>
+`;
 });
+
+document.getElementById("history").innerHTML=historyHTML;
+}
+
+function addOrder(item,price,id){
+
+revenue+=price;
+totalOrders++;
+counters[id]++;
+
+orders.push({
+time:new Date().toLocaleTimeString(),
+item:item,
+price:price
+});
+
+save();
+updateUI();
 }
 
 function undoOrder(){
 
-if(history.length===0) return;
+if(orders.length===0)return;
 
-let last = history.pop();
+let last=orders.pop();
 
-revenue -= last.price;
+revenue-=last.price;
 totalOrders--;
 
-document.getElementById("revenue").innerText = revenue;
-document.getElementById("orders").innerText = totalOrders;
+if(last.item.includes("Mango")) counters.mango--;
+else if(last.item.includes("Oreo")) counters.oreo--;
+else if(last.item.includes("KitKat")) counters.kitkat--;
+else if(last.item.includes("Chocolate")) counters.chocolate--;
+else if(last.item.includes("Mini")) counters.mini--;
+else if(last.item.includes("Aam")) counters.aam--;
 
-let count = document.getElementById(last.id);
-count.innerText = Number(count.innerText)-1;
+save();
+updateUI();
 }
 
 function resetAll(){
 
-if(!confirm("Reset all orders?")) return;
+if(!confirm("Delete all sales data?")) return;
 
-revenue = 0;
-totalOrders = 0;
-history = [];
+revenue=0;
+totalOrders=0;
 
-document.getElementById("revenue").innerText = 0;
-document.getElementById("orders").innerText = 0;
+counters={
+mango:0,
+oreo:0,
+kitkat:0,
+chocolate:0,
+mini:0,
+aam:0
+};
 
-let ids = ["mango","oreo","kitkat","chocolate","mini","aam"];
+orders=[];
 
-ids.forEach(id=>{
-document.getElementById(id).innerText = 0;
-});
+save();
+updateUI();
 }
+
+function exportCSV(){
+
+let csv="Time,Item,Price\n";
+
+orders.forEach(order=>{
+csv+=`"${order.time}","${order.item}",${order.price}\n`;
+});
+
+const blob=new Blob([csv],{type:"text/csv"});
+
+const a=document.createElement("a");
+
+a.href=URL.createObjectURL(blob);
+
+const date=new Date().toISOString().split("T")[0];
+
+a.download=`Pink_Stall_Sales_${date}.csv`;
+
+a.click();
+}
+
+updateUI();
+
 </script>
 
 </body>
